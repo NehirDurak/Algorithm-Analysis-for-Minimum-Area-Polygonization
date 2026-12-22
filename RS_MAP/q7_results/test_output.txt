@@ -1,0 +1,37 @@
+test_BB1_equivalence_class_combinations (__main__.BlackBox.test_BB1_equivalence_class_combinations)
+Every configuration with every size class, three seeds each. ... ok
+test_BB2_known_answers (__main__.BlackBox.test_BB2_known_answers)
+Inputs whose minimum area is known without brute force. ... ok
+test_BB3_never_below_optimum (__main__.BlackBox.test_BB3_never_below_optimum)
+Compare with brute force on small inputs. Area >= optimum. ... ok
+test_BB4_seed_and_rounds (__main__.BlackBox.test_BB4_seed_and_rounds)
+Same seed gives the same polygon. More rounds never increase the area. ... ok
+test_BB5_invalid_inputs (__main__.BlackBox.test_BB5_invalid_inputs)
+Inputs outside the specification must be rejected. ... ok
+test_BB6_random_stress (__main__.BlackBox.test_BB6_random_stress)
+Many small random inputs on a small grid. ... ok
+test_BB7_input_order (__main__.BlackBox.test_BB7_input_order)
+Shuffling the input must still give a valid polygon of the same points. ... ok
+test_WB1_random_triangle_fallback (__main__.WhiteBox.test_WB1_random_triangle_fallback)
+Decision 'RT failed n times': force the RGT fallback in initial_triangle. ... ok
+test_WB2_initial_triangle_orientation (__main__.WhiteBox.test_WB2_initial_triangle_orientation)
+Both outcomes of 'cross < 0' in RT and RGT give a CCW empty triangle. ... ok
+test_WB3_hull_test (__main__.WhiteBox.test_WB3_hull_test)
+keeps_hull_empty: one point that passes and one that fails. ... ok
+test_WB4_can_insert (__main__.WhiteBox.test_WB4_can_insert)
+can_insert: an edge that is blocked and one that is free. ... ok
+test_WB5_distance_cases (__main__.WhiteBox.test_WB5_distance_cases)
+distance_squared: q before a, after b, and beside the segment. ... ok
+test_WB6_each_strategy (__main__.WhiteBox.test_WB6_each_strategy)
+Every strategy A1 to A6 runs alone and gives a valid polygon. ... ok
+test_WB7_counterclockwise_invariant (__main__.WhiteBox.test_WB7_counterclockwise_invariant)
+The proof keeps the polygon counterclockwise, so 'cross < 0' always ... ok
+test_WB8_cpp_random_triangle_fallback (__main__.WhiteBox.test_WB8_cpp_random_triangle_fallback)
+The same fallback decision in rs_map.cpp. RT is used by A4 to A6, so ... ok
+test_WB9_details_and_validate (__main__.WhiteBox.test_WB9_details_and_validate)
+details=True path, and validate rejecting broken polygons. ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 29.050s
+
+OK
