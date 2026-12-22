@@ -263,7 +263,7 @@ def analyze(times, out):
 
 
 if __name__ == "__main__":
-    source = Path(__file__).with_name("instances.json")
+    source = Path(__file__).resolve().parent.parent / "instances.json"
     data = json.loads(source.read_text())
     if "--benchmark" in sys.argv:
         out = source.parent / "q5_python_results"
