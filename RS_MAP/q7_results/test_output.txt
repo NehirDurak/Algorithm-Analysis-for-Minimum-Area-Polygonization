@@ -32,6 +32,6 @@ test_WB9_details_and_validate (__main__.WhiteBox.test_WB9_details_and_validate)
 details=True path, and validate rejecting broken polygons. ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 29.050s
+Ran 16 tests in 30.024s
 
 OK

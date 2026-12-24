@@ -132,13 +132,16 @@ def convex_position(n, rng):
 
 
 def one_interior(n, rng):
-    hull = convex_position(n-1, rng)
-    lo, hi = hull[0][0], hull[-1][0]
-    def sample():
-        x = rng.randint(lo+1, hi-1)
-        top = hull[0][1] + (hull[-1][1]-hull[0][1]) * (x-lo) // (hi-lo)
-        return (x, rng.randint(x*x+1, max(x*x+1, top-1)))
-    return add_points(hull, n, sample)
+    # n - 1 points in convex position and one point strictly inside their hull.
+    while True:
+        hull = convex_position(n-1, rng)  # Counterclockwise, sorted by x.
+        xs, ys = [p[0] for p in hull], [p[1] for p in hull]
+        for _ in range(10000):
+            p = (rng.randint(min(xs), max(xs)), rng.randint(min(ys), max(ys)))
+            strictly_inside = all(direction(hull[i], hull[(i+1) % len(hull)], p) > 0
+                                  for i in range(len(hull)))
+            if strictly_inside and no_collinear(hull, p):
+                return hull + [p]
 
 
 def triangle_hull(n, rng):
